@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Campus Assistant</title>
+  <style>
+    /* Background */
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background-image: url(mental11.jpg);
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    /* Chat container */
+    .chat-container {
+      width: 420px;
+      height: 600px;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: fadeIn 1s ease;
+    }
+
+    /* Header */
+    .chat-header {
+      background: #0077ff;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 20px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    }
+
+    /* Chat messages area */
+    .chat-box {
+      flex: 1;
+      padding: 15px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background-color: white;
+    }
+
+    /* Messages */
+    .message {
+      max-width: 75%;
+      padding: 12px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      line-height: 1.4;
+      animation: popIn 0.3s ease;
+    }
+
+    .user {
+      align-self: flex-end;
+      background: #0077ff;
+      color: white;
+      border-bottom-right-radius: 5px;
+    }
+
+    .bot {
+      align-self: flex-start;
+      background: #ececec;
+      color: #333;
+      border-bottom-left-radius: 5px;
+    }
+
+    /* Input box */
+    .chat-input {
+      display: flex;
+      border-top: 1px solid #ddd;
+      background: blue;
+    }
+
+    .chat-input input {
+      flex: 1;
+      border: none;
+      padding: 15px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .chat-input button {
+      background: #0077ff;
+      color: blue;
+      border: none;
+      padding: 0 25px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+      border-radius: 0;
+    }
+
+    .chat-input button:hover {
+      background:palevioletred;
+    }
+
+    /* Scrollbar */
+    .chat-box::-webkit-scrollbar {
+      width: 6px;
+    }
+    .chat-box::-webkit-scrollbar-thumb {
+      background: #bbb;
+      border-radius: 5px;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from {opacity: 0; transform: scale(0.95);}
+      to {opacity: 1; transform: scale(1);}
+    }
+    @keyframes popIn {
+      from {opacity: 0; transform: translateY(10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="chat-header" style="text-align: center; color:yellow;">🎓 Smart Campus Assistant</div>
+    <div class="chat-box" id="chatBox">
+      <div class="message bot" style="color: palevioletred;">Hello 👋 I’m your Campus Assistant. Ask me about schedules, dining, library, or facilities!</div>
+    </div>
+    <div class="chat-input">
+      <input type="text" id="userInput" style="color: palevioletred;" placeholder="Type your question...">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    function sendMessage() {
+      const input = document.getElementById("userInput");
+      const chatBox = document.getElementById("chatBox");
+      const userText = input.value.trim();
+
+      if (userText === "") return;
+
+      // Show user message
+      const userMessage = document.createElement("div");
+      userMessage.className = "message user";
+      userMessage.textContent = userText;
+      chatBox.appendChild(userMessage);
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      // Clear input
+      input.value = "";
+
+      // Bot AI-like response
+      setTimeout(() => {
+        const botMessage = document.createElement("div");
+        botMessage.className = "message bot";
+
+        const text = userText.toLowerCase();
+
+        if (text.includes("library")) {
+          botMessage.textContent = "📚 The library is open from 8 AM - 10 PM.";
+        } else if (text.includes("dining") || text.includes("menu") || text.includes("food")) {
+          botMessage.textContent = "🍴 Today's menu: chiken, Curry, Salad, and Ice Cream.";
+        } else if (text.includes("schedule") || text.includes("class")) {
+          botMessage.textContent = "📅 Your next class is python at 2 PM in Room 204.";
+        } else if (text.includes("facility") || text.includes("gym") || text.includes("lab")) {
+          botMessage.textContent = "🏋 The Sports Complex is open 6 AM - 9 PM. Labs close at 7 PM.";
+        } else if (text.includes("admin") || text.includes("procedure")) {
+          botMessage.textContent = "📝 For admin help, visit the college office (9 AM - 5 PM).";
+        } else {
+          botMessage.textContent = "hello.";
+        }
+      
+    
+        
+        
+
+
+          
+        
+
+        chatBox.appendChild(botMessage);
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }, 700);
+    }
+  </script>
+</body>
+</html>
